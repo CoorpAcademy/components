@@ -247,6 +247,18 @@ const AssignmentAudience = (
               results-aria-label={populations.title}
               emptyMessages={populations.emptyMessages}
               results={listedOptions.map(option => ({
+                ...(option.typeTag && {
+                  tag: {
+                    ...option.typeTag,
+                    customStyle: {
+                      color: option.typeTag.type === 'advanced' ? '#2B00A3' : '#0042AD',
+                      backgroundColor:
+                        option.typeTag.type === 'advanced'
+                          ? 'rgba(115, 64, 255, 0.15)'
+                          : 'rgba(0, 97, 255, 0.15)'
+                    }
+                  }
+                }),
                 text: option.name,
                 information:
                   option.count === undefined || option.count === null ? '' : String(option.count),
