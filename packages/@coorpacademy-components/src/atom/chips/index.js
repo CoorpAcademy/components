@@ -36,7 +36,9 @@ const Chips = props => {
         {tag ? (
           <span className={style.heading}>
             <span className={style.text}>{text}</span>
-            <Tag {...tag} />
+            <span className={style.tag}>
+              <Tag {...tag} />
+            </span>
           </span>
         ) : (
           <span className={style.text}>{text}</span>

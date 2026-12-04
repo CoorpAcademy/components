@@ -60,7 +60,8 @@
 .heading .text {
   min-width: 0;
 }
-.heading > [data-name^='content-tag-'] {
+.tag {
+  display: flex;
   flex-shrink: 0;
 }
 
