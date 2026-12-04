@@ -7,6 +7,7 @@ import {
   NovaSolidRemoveAddAddCircle1 as AddIcon,
   NovaSolidStatusCheckCircle2 as SelectedIcon
 } from '@coorpacademy/nova-icons';
+import Tag from '../tag';
 import style from './style.css';
 
 const handleChipKeyDown = onClick => event => {
@@ -17,7 +18,7 @@ const handleChipKeyDown = onClick => event => {
 };
 
 const Chips = props => {
-  const {text, information, selected = false, onClick} = props;
+  const {text, information, tag, selected = false, onClick} = props;
 
   const handleClick = useMemo(() => () => onClick(), [onClick]);
 
@@ -28,11 +29,18 @@ const Chips = props => {
       role="button"
       tabIndex={0}
       onKeyDown={handleChipKeyDown(onClick)}
-      aria-label={`${text} ${information}`}
+      aria-label={`${text}${tag ? ` ${tag.label}` : ''} ${information}`}
       data-name={text}
     >
       <div className={style.textZone} title={text}>
-        <span className={style.text}>{text}</span>
+        {tag ? (
+          <span className={style.heading}>
+            <span className={style.text}>{text}</span>
+            <Tag {...tag} />
+          </span>
+        ) : (
+          <span className={style.text}>{text}</span>
+        )}
         <span className={style.information}>{information}</span>
       </div>
       {selected ? (
@@ -47,6 +55,7 @@ const Chips = props => {
 Chips.propTypes = {
   text: PropTypes.string,
   information: PropTypes.string,
+  tag: PropTypes.shape(Tag.propTypes),
   selected: PropTypes.bool,
   onClick: PropTypes.func
 };

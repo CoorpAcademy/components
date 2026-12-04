@@ -74,7 +74,11 @@ const AssignmentAudiencePropTypes = {
         // The population's learner count, formatted by the app, shown on its chip
         count: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         all: PropTypes.bool,
-        locked: PropTypes.bool
+        locked: PropTypes.bool,
+        typeTag: PropTypes.shape({
+          label: PropTypes.string.isRequired,
+          type: PropTypes.oneOf(['info', 'advanced']).isRequired
+        })
       })
     ).isRequired,
     // Receives the selected options, with selected: true
@@ -210,6 +214,7 @@ export type PopulationOption = {
   count?: string | number;
   all?: boolean;
   locked?: boolean;
+  typeTag?: {label: string; type: 'info' | 'advanced'};
 };
 
 export type Learner = {

@@ -52,6 +52,18 @@
   display: block;
 }
 
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.heading .text {
+  min-width: 0;
+}
+.heading > [data-name^='content-tag-'] {
+  flex-shrink: 0;
+}
+
 .information {
   font-family: 'Gilroy';
   font-style: normal;
