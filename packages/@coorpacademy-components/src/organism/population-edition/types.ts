@@ -55,6 +55,8 @@ export type EditorModel = {
   loaded: boolean;
   archived: boolean;
   busy: boolean;
+  // App supplies these presentation capabilities; omitted flags preserve existing consumers.
+  capabilities?: {canEdit?: boolean; canEditConditions?: boolean};
   name: {value: string; error?: string; onChange(value: string): void};
   conditions: ConditionsModel;
   // App supplies the sections appropriate to the chosen type, and locks type after saving.
@@ -105,6 +107,10 @@ export const propTypes = {
     loaded: PropTypes.bool.isRequired,
     archived: PropTypes.bool.isRequired,
     busy: PropTypes.bool.isRequired,
+    capabilities: PropTypes.shape({
+      canEdit: PropTypes.bool,
+      canEditConditions: PropTypes.bool
+    }),
     name: PropTypes.shape({
       value: PropTypes.string.isRequired,
       error: PropTypes.string,

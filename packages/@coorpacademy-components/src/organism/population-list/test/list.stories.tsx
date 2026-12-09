@@ -18,10 +18,12 @@ import confirmation from './fixtures/confirmation';
 import archiveError from './fixtures/archive-error';
 import busy from './fixtures/busy';
 import visualDetails from './fixtures/visual-details';
+import readOnly from './fixtures/read-only';
 
 export default {title: 'Organism/PopulationList/Population cards'};
 export const PrototypeDetails = () => <PopulationShell {...visualDetails.props} active="2" archived="0" />;
 export const ActivePopulations = () => <PopulationShell {...defaults.props} active="5" archived="0" />;
+export const ReadOnlyPopulation = () => <PopulationShell {...readOnly.props} active="1" archived="0" />;
 export const ArchivedPopulations = () => <PopulationShell {...archived.props} selectedArchived active="2000" archived="5" />;
 export const LargeBrand = () => <PopulationShell {...large.props} />;
 export const FilteredResultsGlobalBadges = () => <PopulationShell {...filtered.props} />;
