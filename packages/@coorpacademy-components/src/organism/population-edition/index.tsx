@@ -28,7 +28,8 @@ const PopulationEdition = ({
   const responsibles = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const {loaded, archived, busy, focusSection, focusRequestKey} = model;
-  const locked = disabled || busy || archived;
+  const locked = disabled || busy || archived || model.capabilities?.canEdit === false;
+  const conditionsLocked = locked || model.capabilities?.canEditConditions === false;
   const onNameChange = useCallback(
     (value: string) => {
       if (!locked) model.name.onChange(value);
@@ -124,7 +125,7 @@ const PopulationEdition = ({
             <PopulationConditions
               model={model.conditions}
               labels={labels.conditions}
-              disabled={locked}
+              disabled={conditionsLocked}
             />
           </div>
           {model.catalogue && labels.catalogue ? (

@@ -44,7 +44,11 @@ const PopulationList = ({model, labels, confirmation, disabled = false}: Populat
       if (!locked && !actionDisabled) action();
     };
   const renderRow = (row: PopulationRow) => {
-    const lifecycle = row.archived ? row.onReactivate : row.onArchive;
+    const lifecycleAllowed = row.archived
+      ? row.capabilities?.canReactivate !== false
+      : row.capabilities?.canArchive !== false;
+    const lifecycleAction = row.archived ? row.onReactivate : row.onArchive;
+    const lifecycle = lifecycleAllowed ? lifecycleAction : undefined;
     return (
       <li key={row.id} className={style.card}>
         <ListItem
@@ -60,7 +64,7 @@ const PopulationList = ({model, labels, confirmation, disabled = false}: Populat
             icon: {
               position: 'left',
               faIcon: {
-                name: row.archived ? 'eye' : 'pen-to-square',
+                name: row.archived || row.capabilities?.canEdit === false ? 'eye' : 'pen-to-square',
                 size: 14,
                 color: 'currentColor'
               }
@@ -104,12 +108,14 @@ const PopulationList = ({model, labels, confirmation, disabled = false}: Populat
           </h1>
           <p>{labels.description}</p>
         </div>
-        <ButtonLink
-          type="primary"
-          label={labels.create}
-          onClick={guard(model.onCreate)}
-          disabled={locked}
-        />
+        {model.capabilities?.canCreate !== false ? (
+          <ButtonLink
+            type="primary"
+            label={labels.create}
+            onClick={guard(model.onCreate)}
+            disabled={locked}
+          />
+        ) : null}
       </div>
       <form className={style.search} onSubmit={onSubmit}>
         <InputText

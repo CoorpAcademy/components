@@ -28,6 +28,7 @@ export type PopulationRow = {
   id: string;
   title: string;
   archived: boolean;
+  capabilities?: {canEdit?: boolean; canArchive?: boolean; canReactivate?: boolean};
   typeTag: {label: string; type: 'info' | 'advanced'};
   memberLabel?: string;
   conditionsLabel: string;
@@ -41,6 +42,7 @@ export type PopulationRow = {
   onReactivate?(): void;
 };
 export type ListModel = {
+  capabilities?: {canCreate?: boolean};
   search: string;
   onSearch(query: string): void;
   onSubmitSearch(): void;
@@ -132,6 +134,7 @@ const playlists = PropTypes.shape({
 });
 export const propTypes = {
   model: PropTypes.shape({
+    capabilities: PropTypes.shape({canCreate: PropTypes.bool}),
     search: PropTypes.string.isRequired,
     onSearch: PropTypes.func.isRequired,
     onSubmitSearch: PropTypes.func.isRequired,
@@ -151,6 +154,11 @@ export const propTypes = {
         id: PropTypes.string.isRequired,
         title: PropTypes.string.isRequired,
         archived: PropTypes.bool.isRequired,
+        capabilities: PropTypes.shape({
+          canEdit: PropTypes.bool,
+          canArchive: PropTypes.bool,
+          canReactivate: PropTypes.bool
+        }),
         typeTag: PropTypes.shape({
           label: PropTypes.string.isRequired,
           type: PropTypes.oneOf(['info', 'advanced']).isRequired
